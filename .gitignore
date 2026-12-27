@@ -7,6 +7,3 @@ frontend/dist/
 .env.*
 !.env.example
 backend/storage-*/
-
-# Document de rétro-ingénierie d'un logiciel tiers : ne pas publier
-docs/

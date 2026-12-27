@@ -1,8 +1,10 @@
 # CRM Artisan
 
 CRM pour une activité d'artisan / d'interventions (prospects, fiches clients, suivi commercial).
-Cette première version est le **socle** : tout ce qui est commun à n'importe quel module métier.
-Les modules métier (rendez-vous, devis, factures, paiements, techniciens) viendront se poser dessus.
+Il repose sur un **socle** : tout ce qui est commun à n'importe quel module métier.
+Les modules métier (rendez-vous et planning, devis et factures, paiements, e-mails, pilotage, espace client) sont posés dessus.
+
+*English version: [README.md](../README.md).*
 
 Stack : Node 20 + Express 5 + MySQL 8 (InnoDB) côté serveur, React 19 + Vite côté navigateur.
 
@@ -94,7 +96,7 @@ backend/
 frontend/
   src/components/    liste générique, formulaire générique, mise en page
   src/pages/         connexion, tableau de bord, fiche, administration
-docs/                document d'architecture qui a servi de référence
+docs/                ce document et la capture d'écran du README
 ```
 
 ## Envoi par e-mail
@@ -155,4 +157,4 @@ Lancer une seconde instance : un fichier d'environnement à part (`CRM_ENV_FILE=
 - Devis et factures : remboursement d'un trop-perçu, caution bancaire en remplacement de la retenue de garantie, procès-verbal de réception, paiement en ligne depuis l'espace client, facturation électronique (Factur-X), logo sur les PDF.
 - E-mail : relances automatiques programmées, suivi d'ouverture, modèles en HTML, envoi groupé. SMS.
 - Rendez-vous : confirmation au client par SMS ou e-mail, indisponibilités des intervenants, calcul de trajet, glisser-déposer sur écran tactile (sur mobile, on modifie le rendez-vous en l'ouvrant).
-- Mise en ligne : servi derrière nginx en HTTP ; pas encore de nom de domaine ni de HTTPS (passer alors `COOKIE_SECURE=1` et `APP_ENV=prod`).
+- Mise en ligne : derrière nginx en HTTPS, `COOKIE_SECURE=1` est indispensable (le cookie de session n'est alors plus envoyé en HTTP).
