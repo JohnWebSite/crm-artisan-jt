@@ -1,0 +1,12 @@
+node_modules/
+.env
+backend/storage/
+frontend/dist/
+
+# Configurations locales et secrets
+.env.*
+!.env.example
+backend/storage-*/
+
+# Document de rétro-ingénierie d'un logiciel tiers : ne pas publier
+docs/
