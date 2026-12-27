@@ -48,9 +48,14 @@ function createApp() {
   // Interface : fichiers statiques construits par Vite, avec repli sur index.html pour le routage côté navigateur.
   if (fs.existsSync(config.frontendDist)) {
     app.use(express.static(config.frontendDist, { index: false, maxAge: '1h' }));
+    // Le titre de l'onglet porte le nom du CRM dès la page de connexion (deux profils partagent le même build).
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const page = fs
+      .readFileSync(path.join(config.frontendDist, 'index.html'), 'utf8')
+      .replace(/<title>[^<]*<\/title>/, `<title>${esc(require('./profile').appName)}</title>`);
     app.get(/^(?!\/api\/).*/, (req, res) => {
       res.setHeader('Cache-Control', 'no-store');
-      res.sendFile(path.join(config.frontendDist, 'index.html'));
+      res.type('html').send(page);
     });
   }
 
